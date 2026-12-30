@@ -1,0 +1,156 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Descripto</title>
+<meta name="claude:search" content="Passatempo Descripto em português: criptograma com cara de palavras cruzadas. Cada símbolo ou número vale uma letra e uma coluna vertical esconde uma palavra.">
+<style>
+:root{color-scheme:light;--page:#eef2f8;--surface:#fff;--surface2:#f5f7fb;--ink:#182238;--muted:#718096;--line:#dce3ee;--accent:#4968d8;--accent2:#304db7;--correct:#15966a;--wrong:#d94b58;--glow:rgba(73,104,216,.22)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#dce6ff 0,transparent 55%),var(--page);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(200,210,226,.8);box-shadow:0 8px 28px rgba(32,48,80,.07);padding:14px clamp(14px,3vw,34px) 16px}
+.headtop{display:flex;align-items:center;gap:12px;max-width:1200px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:-.5px}
+.brandmark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#6d89f4,#3854c1);color:white;box-shadow:0 5px 14px rgba(61,88,194,.28)}
+.browser-dot{width:7px;height:7px;border-radius:50%;background:#38b879;box-shadow:0 0 0 4px rgba(56,184,121,.12);margin-left:auto}
+.tag{font-size:11px;font-weight:700;color:#4d6b5d;background:#e7f7ef;border:1px solid #cceedd;border-radius:99px;padding:4px 9px}
+h1{margin:12px 0 2px;font-size:clamp(20px,3vw,27px);letter-spacing:-.8px}
+header p{max-width:900px;margin:3px 0 12px;color:var(--muted);font-size:13px}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:1200px;margin:auto}
+select,button{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+select{font-weight:650;min-height:39px}
+button{font-weight:700;box-shadow:0 2px 5px rgba(27,42,72,.04)}
+button:hover,select:hover{border-color:#9eafe9;box-shadow:0 5px 14px rgba(44,70,145,.11);transform:translateY(-1px)}
+button:active{transform:translateY(1px) scale(.98)}
+button.primary{background:linear-gradient(135deg,#5877e7,#3f5bc8);border-color:transparent;color:white;box-shadow:0 5px 13px rgba(63,91,200,.22)}
+button.primary:hover{box-shadow:0 8px 18px rgba(63,91,200,.3)}
+main{max-width:1200px;margin:22px auto 0;padding:0 14px 16px;overflow-x:auto}
+#game-shell{position:relative;min-height:180px;padding:14px;background:rgba(255,255,255,.74);border:1px solid rgba(210,220,235,.9);border-radius:17px;box-shadow:0 12px 36px rgba(33,50,83,.07);overflow:hidden}
+#game-shell:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7592ff,#b4c5ff,#7592ff)}
+.r{display:flex;width:max-content;animation:rowIn .42s both;animation-delay:calc(var(--row,0)*35ms)}
+.r:nth-child(2n){animation-delay:calc(var(--row,0)*35ms + 25ms)}
+.d{width:clamp(130px,20vw,205px);flex:none;position:sticky;left:0;z-index:2;background:linear-gradient(90deg,#f3f6fc 92%,rgba(243,246,252,.9));color:#33415e;padding:4px 10px;font-size:12px;font-weight:650;border-bottom:1px solid #e5eaf2;display:flex;align-items:center}
+.c{width:clamp(30px,4vw,39px);height:53px;flex:none}
+.f{position:relative;background:#fff;border:1px solid #e4e9f1;text-align:center;transition:background .22s,border-color .22s,transform .22s,box-shadow .22s}
+.f.v{background:linear-gradient(145deg,#e7edff,#dce5ff);border-color:#c5d2ff}
+.f span{display:block;height:20px;font-size:12px;line-height:20px;font-weight:750;color:#7181a5}
+input{width:100%;height:31px;border:0;padding:0;background:transparent;color:#1c2b49;font:800 18px system-ui;text-align:center;text-transform:uppercase;caret-color:var(--accent)}
+input:focus{outline:0;background:#edf2ff;box-shadow:inset 0 0 0 2px #7189e7}
+.f.certo{background:#e3f8ef;border-color:#86d9b5;animation:correctPop .34s ease}
+.f.certo input{color:var(--correct)}
+.f.errado{background:#fff0f1;border-color:#f0aab0;animation:shake .28s ease}
+.f.errado input{color:var(--wrong)}
+.f.locked{background:#e4f7ee;border-color:#9bdcbd}
+.f.locked input{color:#12845d;cursor:default}
+#msg{max-width:1200px;margin:0 auto 24px;padding:0 16px;color:#41516e;font-weight:650;min-height:42px}
+#msg.win{margin-top:8px;padding:17px 20px;border-radius:14px;background:linear-gradient(110deg,#e1faed,#f0fff7);border:1px solid #a8e6c7;color:#08794f;box-shadow:0 8px 22px rgba(25,150,106,.12);animation:winIn .55s cubic-bezier(.2,.8,.2,1) both}
+#msg.win strong{font-size:18px}
+#game-shell.won{border-color:#8edbb8;box-shadow:0 0 0 4px rgba(21,150,106,.08),0 15px 42px rgba(21,150,106,.12)}
+.confetti{position:fixed;z-index:30;top:-14px;width:8px;height:13px;border-radius:2px;pointer-events:none;animation:confettiFall 1.7s ease-in forwards}
+@keyframes rowIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes correctPop{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes winIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes confettiFall{to{transform:translate3d(var(--drift),105vh,0) rotate(650deg);opacity:0}}
+@media(max-width:620px){header{padding:11px 12px 13px}.toolbar{gap:6px}.toolbar button,.toolbar select{padding:8px 10px;font-size:12px}main{margin-top:14px;padding:0 8px 12px}#game-shell{padding:8px;border-radius:12px}.d{width:125px;font-size:11px}.c{width:31px;height:48px}input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* estilo Termo */
+:root{color-scheme:dark;--accent:#fff}
+body{background:#6e5c62;color:#fff}
+header{position:static;background:none;border:0;box-shadow:none;backdrop-filter:none;text-align:center;padding:0 12px}
+.topo{border-top:8px solid #3b3b3b;margin:0 -12px;padding-top:6px}
+.topo b{font-size:36px;font-weight:900;letter-spacing:1px}
+h1{margin:4px 0 12px;font-size:18px;font-weight:600;letter-spacing:0;color:#f3e3b8}
+.toolbar{justify-content:center}
+select,button,button.primary{background:#4c4347;color:#fff;border:0;box-shadow:none;min-height:44px}
+button:hover,select:hover{background:#3b3437;box-shadow:none}
+details{margin:8px auto 0;max-width:520px;font-size:13px;color:#e6dde0}summary{cursor:pointer;padding:6px}
+main{margin-top:12px;width:fit-content;max-width:100%}
+#game-shell,#game-shell.won{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+#game-shell:before{display:none}
+.r{gap:4px;margin-bottom:4px}
+.d{width:clamp(120px,22vw,220px);background:#6e5c62;color:#fff;border:0;font-size:13px}
+.c,.f{width:clamp(38px,4.6vw,48px);height:56px}
+.f,.f.v{background:none;border:4px solid #4c4347;border-radius:7px}
+.f.v{background:#4c4347;border-color:#f3e3b8}
+.f:focus-within{border-bottom-width:10px;border-color:#fff}
+.f span{color:#f3e3b8;height:18px;line-height:18px;font-size:13px}
+input,.f.certo input,.f.errado input,.f.locked input{color:#fff;height:28px;font-size:21px;caret-color:transparent}
+input:focus{background:none;box-shadow:none}
+.f.certo,.f.locked{background:#3aa394;border-color:#3aa394}
+.f.errado{background:#312a2c;border-color:#d96b75}
+.f.certo span,.f.locked span{color:#fff}
+#msg{color:#fff;text-align:center;margin:8px auto}#msg.win{color:#08794f}
+.acoes{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#5d4e53}
+.acoes button{flex:1;max-width:220px;font-size:15px}
+.acoes #conf{background:#3aa394}
+@media(max-width:620px){.d{width:112px;font-size:11px}.c,.f{width:36px;height:52px}input,.f.certo input,.f.errado input,.f.locked input{font-size:18px}}
+
+/* cores originais */
+:root{color-scheme:light;--accent:#4968d8}
+body{background:radial-gradient(ellipse at 50% -15%,#dce6ff 0,transparent 55%),#eef2f8;color:#182238}
+.topo{border-color:#4968d8}.topo b{color:#304db7}
+h1{color:#182238}details{color:#718096}
+select,button{background:#fff;color:#182238;border:1px solid #dce3ee}
+button:hover,select:hover{background:#f5f7fb}
+button.primary,.acoes #conf{background:linear-gradient(135deg,#5877e7,#3f5bc8);color:#fff;border:0}
+button.primary:hover{background:#3f5bc8}
+.d{background:#eef2f8;color:#33415e}
+.f{background:#fff;border-color:#c9d3e6}
+.f.v{background:#dce5ff;border-color:#8fa4ee}
+.f:focus-within{border-color:#4968d8}
+.f span{color:#7181a5}
+input,.f.locked input,.f.certo input,.f.errado input{color:#1c2b49}
+.f.certo,.f.locked{background:#e3f8ef;border-color:#86d9b5}
+.f.certo input,.f.locked input{color:#15966a}
+.f.certo span,.f.locked span{color:#12845d}
+.f.errado{background:#fff0f1;border-color:#f0aab0}.f.errado input{color:#d94b58}
+#msg{color:#41516e}
+.acoes{background:rgba(255,255,255,.92);border-top:1px solid #dce3ee}
+.f.v.certo,.f.v.locked{background:#dce5ff;border-color:#4968d8}
+.f.v.vok,.f.v.vok.locked{background:#a5e3c9;border-color:#15966a}.f.v.vok input,.f.v.vok.locked input{color:#075c3f}
+</style></head><body>
+<header>
+<div class="topo"><b>DESCRIPTO</b></div>
+<h1 id="tema"></h1>
+<div class="toolbar"><select id="nivel" aria-label="Dificuldade"><option value="facil">Fácil (5 letras)</option><option value="medio">Médio (6 letras)</option><option value="dificil">Difícil (8 letras)</option></select><button id="novo">↻ Novo jogo</button><button id="modo">Usar números</button></div>
+<details><summary>Como jogar</summary>Mesmo código, mesma letra. As casas com borda clara não têm código e formam, de cima para baixo, uma palavra em diagonal. Escreva sem acentos.</details>
+</header>
+<main><div id="game-shell"><div id="g"></div></div></main><div id="msg" aria-live="polite"></div>
+<div class="acoes"><button id="dica">✦ Revelar letra</button><button id="conf">Conferir</button></div>
+<script>
+const P=`abacaxi:Fruta com coroa|abelha:Faz mel|abraço:Aperto carinhoso|agulha:Usada para costurar|alface:Folha de salada|aluno:Quem estuda na escola|amizade:Laço entre amigos|âncora:Segura o navio|anel:Joia do dedo|aranha:Tece teias|árvore:Tem tronco e galhos|avião:Transporte que voa|azeite:Óleo de oliva|baleia:Maior animal do mar|banana:Fruta amarela em cachos|bandeira:Símbolo de um país|barco:Navega no rio|batata:Vira purê ou fritura|biblioteca:Casa dos livros|bicicleta:Tem dois pedais|boneca:Brinquedo que imita gente|borracha:Apaga o lápis|brasil:País do samba|cabelo:Cresce na cabeça|cachorro:Melhor amigo do homem|cadeira:Móvel para sentar|café:Bebida da manhã|caneta:Escreve com tinta|canguru:Salta e tem bolsa|caracol:Leva a casa nas costas|castelo:Morada do rei|cavalo:Animal que se monta|cebola:Faz chorar na cozinha|cenoura:Raiz laranja|chave:Abre a fechadura|chocolate:Doce de cacau|chuva:Água que cai do céu|cidade:Tem prefeito|cinema:Sala de filmes|coelho:Orelhudo que pula|colher:Talher da sopa|coração:Bombeia o sangue|coruja:Ave de hábitos noturnos|dentista:Cuida do sorriso|deserto:Terra árida|diamante:Pedra preciosa duríssima|dinheiro:Serve para pagar|domingo:Dia de descanso|elefante:Tem tromba|escada:Tem degraus|escola:Lugar de aprender|espelho:Reflete a imagem|estrela:Brilha à noite|fazenda:Propriedade rural|feijão:Par do arroz|flauta:Instrumento de sopro|floresta:Mata extensa|fogão:Onde se cozinha|formiga:Inseto trabalhador|foguete:Vai ao espaço|futebol:Esporte do gol|galinha:Põe ovos|garfo:Talher com dentes|gaveta:Parte do armário que desliza|geladeira:Conserva os alimentos|girafa:Pescoço comprido|girassol:Flor que busca a luz|goleiro:Defende com as mãos|guitarra:Instrumento do rock|hospital:Atende doentes|igreja:Templo cristão|ilha:Terra cercada de água|inverno:Estação fria|jacaré:Réptil dos rios brasileiros|janela:Deixa entrar o ar|jardim:Onde há flores|joelho:Meio da perna|jornal:Traz notícias|laranja:Fruta do suco matinal|leão:Rei dos animais|limão:Fruta azeda|livro:Tem páginas|lua:Satélite da Terra|luva:Veste a mão|macaco:Adora banana|madeira:Vem das árvores|maestro:Rege a orquestra|manteiga:Vai no pão|mapa:Desenho do território|martelo:Bate pregos|médico:Receita remédios|melancia:Grande, verde e vermelha|mercado:Lugar de compras|mochila:Bolsa das costas|moeda:Dinheiro de metal|montanha:Grande elevação|morango:Fruta vermelha com sementinhas|música:Arte dos sons|navio:Grande embarcação|neblina:Nuvem rente ao chão|ninho:Casa do passarinho|noite:Período escuro|nuvem:Flutua no céu|óculos:Ajudam a enxergar|oceano:Imensidão salgada|onça:Felino pintado|orelha:Parte externa do ouvido|orquestra:Grupo de músicos|ouro:Metal dourado|padaria:Vende pão|palhaço:Faz rir no circo|panela:Vai ao fogo|papagaio:Ave que fala|parede:Divide cômodos|pássaro:Tem penas e canta|peixe:Vive na água|pente:Arruma o cabelo|piano:Tem teclas|pijama:Roupa de dormir|pimenta:Tempero ardido|pinguim:Ave do gelo|pipoca:Milho estourado|planeta:Gira em torno do Sol|ponte:Atravessa o rio|porta:Tem maçaneta|praia:Areia e mar|presente:Dado no aniversário|professor:Ensina a turma|queijo:Feito de leite|quintal:Fundos da casa|raposa:Símbolo de esperteza|rato:Foge do gato|relógio:Marca as horas|rio:Corre para o mar|roda:Gira no carro|sabonete:Usado no banho|sapato:Calçado social|sapo:Coaxa na lagoa|saudade:Falta de quem está longe|semente:Germina na terra|serpente:Cobra|sino:Toca na torre|sorvete:Sobremesa gelada|tambor:Instrumento de percussão|tartaruga:Anda devagar com casco|teatro:Palco de peças|telefone:Faz ligações|telhado:Cobre a casa|tesoura:Corta papel|tigre:Felino listrado|tomate:Base do molho|trem:Anda nos trilhos|trovão:Barulho da tempestade|tucano:Ave de bico grande|uva:Fruta do vinho|vaca:Dá leite|vassoura:Varre o chão|vela:Tem pavio|vento:Ar em movimento|verão:Estação quente|viola:Instrumento caipira|violino:Tocado com arco|vulcão:Expele lava|xadrez:Jogo do xeque-mate|xícara:Serve o cafezinho|zebra:Listras pretas e brancas|zero:Antes do um|zoológico:Parque de animais|leque:Abana no calor|peixaria:Loja de pescados|farmácia:Vende remédios|mosquito:Inseto que pica e zumbe|pescador:Vive de lançar a rede|fantasma:Assombração|bombeiro:Apaga incêndios|pirâmide:Monumento do Egito|vagalume:Inseto que acende|uniforme:Roupa igual para todos|golfinho:Mamífero marinho brincalhão|camaleão:Muda de cor|castanha:Fruto do cajueiro|goiabada:Par do queijo no Romeu e Julieta|macarrão:Massa do domingo|salsicha:Vai no cachorro-quente|maracujá:Fruta que acalma|princesa:Filha do rei|capacete:Protege a cabeça do motoqueiro|cobertor:Aquece na cama|ventania:Vento forte|chuveiro:Dá o banho|torneira:Dela sai água na pia|panetone:Pão doce do Natal|pandeiro:Marca o samba|trombone:Sopro com vara|quadrado:Quatro lados iguais|alfabeto:Vai de A a Z|setembro:Mês da Independência|dezembro:Mês do Natal|novembro:Mês da República|sardinha:Peixe que vem em lata|beringela:Legume roxo|mandioca:Também chamada aipim|abobrinha:Legume verde e comprido|paçoca:Doce de amendoim|lâmpada:Ilumina a sala|almofada:Enfeita o sofá|carteira:Guarda o dinheiro|sandália:Calçado aberto|capivara:O maior roedor|tamanduá:Come formigas|carroça:Puxada por animal|violão:Seis cordas|padre:Celebra a missa|pluma:Pena leve|barro:Argila úmida|campo:Área rural|festa:Tem bolo e convidados|folha:Cai no outono|fruta:Sai do pomar|gelo:Água congelada|lápis:Escreve e se aponta|leite:Vem da vaca|mesa:Onde se janta|milho:Vira pamonha|nariz:Sente os cheiros|pedra:Rocha pequena|pluma:Pena leve|porco:Dá o bacon|sofá:Assento da sala|tigela:Vasilha funda|vinho:Bebida da uva|bolsa:Acessório de alça|chapéu:Protege do sol|dedos:São cinco em cada mão|forno:Assa o bolo|garça:Ave branca de pernas longas|lobo:Uiva para a lua|manga:Fruta ou parte da camisa|pombo:Ave das praças|tatu:Tem carapaça e cava|cobra:Rasteja|poeta:Escreve versos|feira:Tem barracas e pastel`.split('|').map(x=>x.split(':'));
+const BANCO={facil:`carta:Vai no envelope|prato:Recebe a comida|porta:Tem maçaneta|verde:Cor das folhas|preto:Cor do carvão|doces:Alegria de festa junina|sonho:Acontece dormindo|amigo:Companheiro fiel|balde:Carrega água|bicho:Animal, no popular|chuva:Molha a rua|dente:Mastiga a comida|fundo:O contrário de raso|letra:Parte da palavra|mundo:O planeta inteiro|nadar:Mover-se na água|pular:Saltar|quase:Por pouco|quilo:Mil gramas|roupa:Vai no varal|suave:Delicado|texto:Conjunto de frases|caixa:Guarda encomendas|peito:Onde bate o coração|plano:Projeto ou superfície lisa|xampu:Lava o cabelo|clima:Sol, chuva ou frio`,medio:`abismo:Buraco muito profundo|acervo:Coleção de museu ou biblioteca|alento:Ânimo, novo fôlego|atalho:Caminho mais curto|casulo:Abrigo da lagarta|desdém:Desprezo|dilema:Escolha difícil entre duas saídas|ensejo:Oportunidade|estojo:Guarda lápis e canetas|fardos:Volumes pesados de carga|galpão:Grande depósito coberto|goteja:Pinga devagar|granja:Sítio de criar aves|jazida:Depósito natural de minério|labuta:Trabalho duro|nômade:Sem moradia fixa|ofício:Profissão ou documento formal|refúgio:Lugar seguro|sereno:Orvalho da noite ou calmo|sigilo:Segredo|ultraje:Ofensa grave|vândalo:Quem depreda|viçoso:Cheio de vigor|bosque:Mata pequena|cabana:Casa rústica|fachos:Feixes de luz|açude:Represa de água|adorno:Enfeite|alcova:Quarto pequeno, de dormir|aljava:Estojo de flechas|arauto:Anunciador de notícias|astuto:Esperto, sagaz|cajado:Bastão do pastor|cinzel:Ferramenta do escultor|colina:Pequeno monte|dossel:Cobertura sobre a cama|enxada:Ferramenta de capinar|escuna:Barco de dois mastros|fábula:História com moral|farnel:Lanche de viagem|fresta:Abertura estreita|gêiser:Jato natural de água quente|herdar:Receber de herança|lacuna:Espaço vazio|lisura:Honestidade no agir|maxixe:Legume espinhento e antiga dança|moinho:Mói os grãos|nativo:Nascido no lugar|pacato:Calmo, sossegado|penhor:Bem dado como garantia|pomada:Remédio de passar na pele|quitar:Pagar toda a dívida|recato:Modéstia, pudor|tapume:Cerca de obra|trégua:Pausa no combate|ungido:Consagrado com óleo|vereda:Caminho estreito|xerife:Autoridade do faroeste|quiabo:Legume que solta baba|sisudo:Muito sério|hangar:Abrigo de aviões|duende:Ser pequeno das lendas|enigma:Mistério a decifrar|fiorde:Braço de mar entre penhascos|pátina:Marca do tempo no bronze|sabugo:Miolo da espiga|brasão:Emblema de família|esboço:Desenho inicial|gamela:Vasilha de madeira|mangue:Vegetação à beira do mar|pelego:Pele de carneiro na sela|regato:Riacho pequeno|tocaia:Emboscada|volume:Tomo de uma coleção`,dificil:`abnegado:Que se sacrifica pelos outros|acalanto:Canção de ninar|altaneiro:Que voa alto, soberbo|antolhos:Viseiras de cavalo|borralho:Cinza quente do fogão|calmaria:Falta de vento no mar|chamariz:Aquilo que atrai|chilrear:Cantar como os passarinhos|devaneio:Sonho de olhos abertos|estafeta:Mensageiro|lenitivo:Alívio para a dor|mexerico:Fofoca|miudezas:Coisas pequenas de pouco valor|outorgar:Conceder oficialmente|percalço:Dificuldade no caminho|serenata:Cantoria sob a janela|vindoura:Que ainda há de vir|alcateia:Bando de lobos|gorjeios:Cantos das aves|primazia:Prioridade, superioridade|quietude:Sossego|alpendre:Varanda coberta|alvorada:Romper do dia|andarilho:Quem vive caminhando|aquarela:Pintura com tinta diluída|arquivar:Guardar documentos|baluarte:Fortaleza, ponto de apoio|bergamota:Nome da tangerina no Sul|caravela:Embarcação dos descobrimentos|chafariz:Fonte ornamental de praça|clarabóia:Janela no teto|corcovado:Morro do Cristo Redentor|cumeeira:Parte mais alta do telhado|desfecho:Final de uma história|epitáfio:Frase sobre o túmulo|estiagem:Período sem chuva|gabarito:Lista das respostas certas|hospedar:Dar abrigo a visitantes|labareda:Língua de fogo|lamparina:Pequena luz de azeite|longevos:Que vivem muitos anos|marquise:Cobertura sobre a calçada|matreiro:Esperto, malicioso|minarete:Torre de mesquita|monólito:Bloco único de pedra|obelisco:Monumento alto e pontiagudo|oratório:Pequeno altar doméstico|paliçada:Cerca de estacas fincadas|parábola:Narrativa com ensinamento|quitanda:Lojinha de frutas e verduras|rebuliço:Agitação, alvoroço|sentinela:Quem monta guarda|sextante:Instrumento de navegação|tabuleta:Placa com aviso|trapiche:Cais de madeira|travessa:Rua curta ou prato comprido|ultimato:Última exigência antes da ação|ventarola:Leque sem varetas|vicejar:Crescer com vigor|vigília:Ficar acordado à noite|xilofone:Teclas de madeira tocadas com baquetas|flâmula:Bandeirinha triangular|penumbra:Meia-luz|plumagem:Conjunto de penas|calafrio:Arrepio com frio ou medo|faxineiro:Faz a limpeza pesada|esquadro:Régua em triângulo|vilarejo:Povoado pequeno|gengibre:Raiz picante do quentão`};
+const V=['passatempo','paraquedas','mandachuva','arranha-céu','salva-vidas','porta-malas','lava-louças','sexta-feira','computador','brigadeiro','fotografia','lava-pratos'];
+const N={facil:[5,0],medio:[6,0],dificil:[8,0]};
+const T=['Faz o relógio perder a pressa','Confiança que se abre no ar','Dá ordens sem precisar de farda','Vizinho das nuvens','Olhos atentos onde o chão some','Guarda segredos de viagem','Folga para as mãos depois do banquete','Véspera da liberdade','Memória que não esquece, mas às vezes trava','Pequena esfera disputada no fim da festa','Um instante que se recusa a passar','Banho coletivo depois do jantar'];
+const S=[...'●▲■◆★✚✖✿❖☀☂♣♠♥♦☾⚑✈☎✂♫⚓π∑Ω§'];
+const n=s=>s.normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase();
+const mix=a=>{a=[...a];for(let i=a.length;i--;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=i=>document.getElementById(i);let cod,num=false,ult=-1,cel,linhas=[],venceu=false;
+function novo(){let k;do k=Math.random()*V.length|0;while(k==ult);ult=k;venceu=false;
+$('tema').textContent=T[k];const vert=n(V[k]),[tam,extra]=N[$('nivel').value];
+const nivel=$('nivel').value,extras=BANCO[nivel].split('|').map(x=>x.split(':')),base=nivel=='facil'?P.concat(extras):extras;
+const pool=base.filter((p,i)=>n(p[0]).length==tam&&base.findIndex(q=>q[0]==p[0])==i);
+let L;for(let t=0;t<300;t++){const usadas=new Set();L=[...vert].map((l,r)=>{const alvo=[0,1,2,3,4,3,2,1][r%8]%tam;let best;mix(pool).forEach(p=>{const w=n(p[0]);if(usadas.has(w))return;[...w].forEach((c,pos)=>{const d=Math.abs(pos-alvo);if(c==l&&(!best||d<best.d))best={t:w,pos,d,dica:p[1]}})});if(best)usadas.add(best.t);return best});if(L.every(Boolean))break}
+cod=mix([...Array(26).keys()]);const g=$('g');g.innerHTML='';$('msg').textContent='';$('msg').className='';$('game-shell').classList.remove('won');cel=[];linhas=[];
+L.forEach((x,idx)=>{const r=document.createElement('div');r.className='r';r.style.setProperty('--row',idx);r.innerHTML='<div class="d">'+x.dica+'</div>';const linha={inputs:[],desc:x.dica,locked:false};linhas.push(linha);
+[...x.t].forEach((l,i)=>{const d=document.createElement('div'),v=i==x.pos;d.className='c f'+(v?' v':'');d.innerHTML='<span></span><input maxlength="2" autocomplete="off" autocapitalize="characters" aria-label="'+x.dica+', letra '+(i+1)+'">';r.append(d);
+const o={l,v,d,e:d.lastChild,linha};cel.push(o);linha.inputs.push(o);
+o.e.oninput=()=>{if(linha.locked||o.e.readOnly)return;const c=n(o.e.value).slice(-1);o.e.value=c;d.classList.remove('errado');fim();if(c){const q=cel.slice(cel.indexOf(o)+1).find(y=>!y.e.readOnly);if(q)q.e.focus()}};
+o.e.onfocus=()=>setTimeout(()=>o.e.select(),0);
+o.e.onkeydown=ev=>{const i=cel.indexOf(o),q={ArrowLeft:i-1,ArrowRight:i+1,Backspace:o.e.value&&!o.e.readOnly?null:i-1}[ev.key];if(q!=null&&cel[q]&&!cel[q].linha.locked){ev.preventDefault();cel[q].e.focus()}};
+});g.append(r)});for(let i=0;i<extra;i++)revelar();codigos()}
+function revelar(){const o=mix(cel.filter(o=>!o.linha.locked&&o.e.value!==o.l));if(o[0]){o[0].e.value=o[0].l;o[0].d.classList.remove('errado');verificarLinhas();fim()}}
+function codigos(){cel.forEach(o=>{const c=cod[o.l.charCodeAt()-65];o.d.firstChild.textContent=o.v?'':num?c+1:S[c]})}
+function verificarVertical(){const v=cel.filter(o=>o.v);if(v.length&&v.every(o=>o.e.value===o.l))v.forEach(o=>{o.d.classList.remove('errado');o.d.classList.add('vok');o.e.readOnly=true;o.e.tabIndex=-1})}
+function verificarLinhas(){verificarVertical();linhas.forEach(l=>{if(!l.locked&&l.inputs.every(o=>o.e.value===o.l)){l.locked=true;l.inputs.forEach(o=>{o.d.classList.remove('errado');o.d.classList.add('certo','locked');o.e.readOnly=true;o.e.tabIndex=-1});}})}
+function confere(){linhas.forEach(l=>{if(l.locked)return;l.inputs.forEach(o=>{o.d.classList.remove('errado','certo');if(o.e.value)o.d.classList.add(o.e.value===o.l?'certo':'errado')})});verificarLinhas();fim()}
+function fim(){verificarLinhas();if(!venceu&&cel.every(o=>o.e.value===o.l)){venceu=true;$('msg').className='win';$('msg').innerHTML='<strong>🏆 Você conseguiu!</strong> Todas as palavras foram decifradas. A palavra secreta era <strong>'+V[ult].toUpperCase()+'</strong>. Mandou muito bem!';$('game-shell').classList.add('won');celebrar()}}
+function celebrar(){const cores=['#5577e8','#21ad7a','#f4b544','#e66b83','#9b79dc'];for(let i=0;i<75;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=cores[i%cores.length];p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDelay=(Math.random()*.55)+'s';p.style.transform='rotate('+(Math.random()*180)+'deg)';document.body.append(p);setTimeout(()=>p.remove(),2400)}}
+$('novo').onclick=novo;
+$('modo').onclick=e=>{num=!num;e.target.textContent=num?'Usar símbolos':'Usar números';codigos()};
+$('dica').onclick=()=>{revelar()};
+$('nivel').onchange=novo;
+$('conf').onclick=confere;
+novo();
+</script></body></html>
